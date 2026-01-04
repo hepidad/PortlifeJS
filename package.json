@@ -1,0 +1,48 @@
+{
+  "name": "portlife-js",
+  "version": "0.1.0",
+  "description": "A sleek, fast, and easy-to-integrate timeline/portfolio library similar to TimelineJS, built with Preact.",
+  "main": "dist/portlife.umd.js",
+  "module": "dist/portlife.es.js",
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "import": "./dist/portlife.es.js",
+      "require": "./dist/portlife.umd.js"
+    },
+    "./style.css": "./dist/style.css"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hepidad/portlife-js.git"
+  },
+  "keywords": [
+    "timeline",
+    "portfolio",
+    "preact",
+    "visualization"
+  ],
+  "author": "Irwan Kautsar",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/hepidad/portlife-js/issues"
+  },
+  "homepage": "https://github.com/hepidad/portlife-js#readme",
+  "dependencies": {
+    "preact": "^10.19.0"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.8.0",
+    "vite": "^5.0.0"
+  }
+}

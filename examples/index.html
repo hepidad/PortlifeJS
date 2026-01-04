@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PortlifeJS Demo</title>
+    <link rel="stylesheet" href="../dist/style.css">
+    <style>
+        body { margin: 0; padding: 0; font-family: sans-serif; }
+        .header { padding: 20px; background: #333; color: white; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>PortlifeJS Integration Demo</h1>
+    </div>
+
+    <div id="timeline-embed" style="width: 100%; height: 600px;"></div>
+
+    <script src="../dist/portlife.umd.js"></script>
+    <script>
+        // Data usually comes from a backend
+        const timelineData = {
+            "title": {
+                "text": {
+                    "headline": "The History of Computing",
+                    "text": "A brief overview of key milestones."
+                }
+            },
+            "events": [
+                {
+                    "start_date": { "year": "1936" },
+                    "text": {
+                        "headline": "Alan Turing",
+                        "text": "Alan Turing presents the notion of a universal machine, later called the Turing machine, capable of computing anything that is computable."
+                    },
+                    "media": {
+                        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Alan_Turing_Aged_16.jpg",
+                        "caption": "Alan Turing"
+                    }
+                },
+                {
+                    "start_date": { "year": "1976" },
+                    "text": {
+                        "headline": "Apple I",
+                        "text": "Steve Jobs and Steve Wozniak demonstrate the first Apple computer, the Apple I."
+                    },
+                     "background": {
+                        "color": "#f0f0f0"
+                    }
+                },
+                {
+                    "start_date": { "year": "1991" },
+                    "text": {
+                        "headline": "World Wide Web",
+                        "text": "Tim Berners-Lee introduces the World Wide Web."
+                    }
+                }
+            ]
+        };
+
+        // Initialize Portlife
+        new Portlife('timeline-embed', timelineData);
+    </script>
+</body>
+</html>
