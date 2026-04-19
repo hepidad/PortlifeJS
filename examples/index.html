@@ -6,61 +6,35 @@
     <title>PortlifeJS Demo</title>
     <link rel="stylesheet" href="../dist/style.css">
     <style>
-        body { margin: 0; padding: 0; font-family: sans-serif; }
-        .header { padding: 20px; background: #333; color: white; text-align: center; }
+        * { box-sizing: border-box; }
+        body { margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; background: #f5f5f7; color: #1d1d1f; }
+        .header { padding: 32px 20px; background: #0f1117; color: #e8e8ed; text-align: center; }
+        .header h1 { margin: 0 0 6px; font-size: 1.6rem; font-weight: 700; }
+        .header p { margin: 0; color: #8b8d9a; font-size: 0.9rem; }
+        .demo-section { max-width: 960px; margin: 40px auto; padding: 0 20px; }
+        .demo-section h2 { font-size: 1.2rem; font-weight: 600; margin: 0 0 6px; }
+        .demo-section p.desc { color: #6e6e73; font-size: 0.85rem; margin: 0 0 16px; }
+        .timeline-wrap { width: 100%; height: 600px; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+        .source-label { margin-top: 10px; font-size: 0.75rem; color: #8b8d9a; }
+        .source-label code { background: #e8e8ed; padding: 2px 6px; border-radius: 4px; font-size: 0.75rem; }
     </style>
 </head>
 <body>
     <div class="header">
-        <h1>PortlifeJS Integration Demo</h1>
+        <h1>PortlifeJS Demo</h1>
+        <p>v0.1.1 — JSON &amp; YAML · Dark &amp; Light · Keyboard &amp; Touch</p>
     </div>
 
-    <div id="timeline-embed" style="width: 100%; height: 600px;"></div>
+    <div class="demo-section">
+        <h2>Ice Cream &amp; Popcorn</h2>
+        <p class="desc">How humans discovered two of the world's favorite snacks.</p>
+        <div class="timeline-wrap"><div id="timeline"></div></div>
+        <div class="source-label">Data loaded from <code>timeline.yaml</code></div>
+    </div>
 
     <script src="../dist/portlife.umd.js"></script>
     <script>
-        // Data usually comes from a backend
-        const timelineData = {
-            "title": {
-                "text": {
-                    "headline": "The History of Computing",
-                    "text": "A brief overview of key milestones."
-                }
-            },
-            "events": [
-                {
-                    "start_date": { "year": "1936" },
-                    "text": {
-                        "headline": "Alan Turing",
-                        "text": "Alan Turing presents the notion of a universal machine, later called the Turing machine, capable of computing anything that is computable."
-                    },
-                    "media": {
-                        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Alan_Turing_Aged_16.jpg",
-                        "caption": "Alan Turing"
-                    }
-                },
-                {
-                    "start_date": { "year": "1976" },
-                    "text": {
-                        "headline": "Apple I",
-                        "text": "Steve Jobs and Steve Wozniak demonstrate the first Apple computer, the Apple I."
-                    },
-                     "background": {
-                        "color": "#f0f0f0"
-                    }
-                },
-                {
-                    "start_date": { "year": "1991" },
-                    "text": {
-                        "headline": "World Wide Web",
-                        "text": "Tim Berners-Lee introduces the World Wide Web."
-                    }
-                }
-            ]
-        };
-
-        // Initialize Portlife
-        new Portlife('timeline-embed', timelineData);
+        new Portlife('timeline', 'timeline.yaml');
     </script>
 </body>
 </html>

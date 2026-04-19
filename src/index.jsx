@@ -4,9 +4,10 @@ import './style.css';
 
 // The main class that users will interact with
 class Portlife {
-  constructor(elementId, configUrlOrObject) {
+  constructor(elementId, configUrlOrObject, options = {}) {
     this.elementId = elementId;
     this.config = configUrlOrObject;
+    this.theme = options.theme || 'dark';
     this.init();
   }
 
@@ -17,7 +18,7 @@ class Portlife {
       return;
     }
 
-    render(<App config={this.config} />, el);
+    render(<App config={this.config} theme={this.theme} />, el);
   }
 }
 

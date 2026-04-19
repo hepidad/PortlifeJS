@@ -1,6 +1,6 @@
 {
   "name": "portlife-js",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A sleek, fast, and easy-to-integrate timeline/portfolio library similar to TimelineJS, built with Preact.",
   "main": "dist/portlife.umd.js",
   "module": "dist/portlife.es.js",
@@ -24,7 +24,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/hepidad/portlife-js.git"
+    "url": "https://github.com/hepidad/PortlifeJS.git"
   },
   "keywords": [
     "timeline",
@@ -35,10 +35,12 @@
   "author": "Irwan Kautsar",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/hepidad/portlife-js/issues"
+    "url": "https://github.com/hepidad/PortlifeJS/issues"
   },
-  "homepage": "https://github.com/hepidad/portlife-js#readme",
+  "homepage": "https://github.com/hepidad/PortlifeJS#readme",
   "dependencies": {
+    "dompurify": "^3.4.0",
+    "js-yaml": "^4.1.1",
     "preact": "^10.19.0"
   },
   "devDependencies": {

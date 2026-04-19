@@ -1,0 +1,57 @@
+title:
+  text:
+    headline: Ice Cream & Popcorn
+    text: How humans discovered two of the world's favorite snacks.
+events:
+  - start_date:
+      year: "3000 BC"
+    text:
+      headline: Ancient Iced Treats
+      text: The Chinese mix snow with fruit and honey, creating the earliest known frozen dessert.
+    media:
+      url: https://picsum.photos/seed/icecream1/600/400
+      caption: A frozen treat through the ages
+  - start_date:
+      year: "1660"
+    text:
+      headline: First Ice Cream Shop
+      text: The Café Procope opens in Paris, serving ice cream to the public for the first time.
+    media:
+      url: https://picsum.photos/seed/procope/600/400
+      caption: Café Procope, Paris
+    background:
+      color: "#fdf6ee"
+  - start_date:
+      year: "1904"
+    text:
+      headline: The Ice Cream Cone
+      text: At the St. Louis World's Fair, a waffle vendor rolls his waffles into cones to help an ice cream seller who ran out of dishes.
+    media:
+      url: https://picsum.photos/seed/cone/600/400
+      caption: The iconic ice cream cone
+  - start_date:
+      year: "4700 BC"
+    text:
+      headline: Popcorn Origins
+      text: Ancient peoples in the Americas discover that certain corn kernels pop when heated, creating the earliest popcorn.
+    media:
+      url: https://picsum.photos/seed/popcorn1/600/400
+      caption: Popcorn kernels up close
+  - start_date:
+      year: "1885"
+    text:
+      headline: Popcorn Goes Commercial
+      text: Charles Cretors invents the first steam-powered popcorn machine, bringing popcorn to the streets of Chicago.
+    media:
+      url: https://picsum.photos/seed/popmachine/600/400
+      caption: A classic popcorn machine
+    background:
+      color: "#fffbe6"
+  - start_date:
+      year: "1981"
+    text:
+      headline: Microwave Popcorn
+      text: General Mills introduces the first commercial microwave popcorn, making it a staple of movie nights at home.
+    media:
+      url: https://picsum.photos/seed/microwave/600/400
+      caption: Microwave popcorn bag

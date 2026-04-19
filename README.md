@@ -94,6 +94,37 @@ def get_timeline():
     return jsonify(data)
 ```
 
+### Loading from YAML
+
+PortlifeJS also supports YAML as a data source. YAML is auto-detected by file extension (`.yml` or `.yaml`) or response `Content-Type` header.
+
+```javascript
+new Portlife('timeline-embed', '/data/timeline.yaml');
+```
+
+**Example YAML file:**
+
+```yaml
+title:
+  text:
+    headline: The History of Computing
+    text: A brief overview of key milestones.
+events:
+  - start_date:
+      year: "1936"
+    text:
+      headline: Alan Turing
+      text: Presents the notion of a universal machine.
+    media:
+      url: https://example.com/turing.jpg
+      caption: Alan Turing
+  - start_date:
+      year: "1991"
+    text:
+      headline: World Wide Web
+      text: Tim Berners-Lee introduces the World Wide Web.
+```
+
 ## Development
 
 1.  Clone the repo

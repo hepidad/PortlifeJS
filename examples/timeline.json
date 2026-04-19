@@ -1,0 +1,79 @@
+{
+  "title": {
+    "text": {
+      "headline": "From Telephone to Internet",
+      "text": "How human communication evolved from wires to wireless."
+    }
+  },
+  "events": [
+    {
+      "start_date": { "year": "1876" },
+      "text": {
+        "headline": "The Telephone",
+        "text": "Alexander Graham Bell patents the telephone, enabling voice communication over long distances for the first time."
+      },
+      "media": {
+        "url": "https://picsum.photos/seed/telephone/600/400",
+        "caption": "Alexander Graham Bell with his telephone"
+      },
+      "background": { "color": "#f5f0e8" }
+    },
+    {
+      "start_date": { "year": "1895" },
+      "text": {
+        "headline": "Radio Waves",
+        "text": "Guglielmo Marconi demonstrates wireless telegraphy, sending radio signals without wires."
+      },
+      "media": {
+        "url": "https://picsum.photos/seed/radio/600/400",
+        "caption": "Guglielmo Marconi"
+      }
+    },
+    {
+      "start_date": { "year": "1969" },
+      "text": {
+        "headline": "ARPANET",
+        "text": "The first message is sent over ARPANET, the precursor to the modern internet, between UCLA and Stanford."
+      },
+      "media": {
+        "url": "https://picsum.photos/seed/arpanet/600/400",
+        "caption": "ARPANET logical map, 1977"
+      },
+      "background": { "color": "#eef4f9" }
+    },
+    {
+      "start_date": { "year": "1983" },
+      "text": {
+        "headline": "TCP/IP Goes Live",
+        "text": "ARPANET adopts TCP/IP, the protocol that still powers the internet today."
+      },
+      "media": {
+        "url": "https://picsum.photos/seed/tcpip/600/400",
+        "caption": "Visualization of internet routing paths"
+      }
+    },
+    {
+      "start_date": { "year": "1991" },
+      "text": {
+        "headline": "World Wide Web",
+        "text": "Tim Berners-Lee launches the first website, making the internet accessible to everyone."
+      },
+      "media": {
+        "url": "https://picsum.photos/seed/www/600/400",
+        "caption": "The first web server at CERN"
+      }
+    },
+    {
+      "start_date": { "year": "2007" },
+      "text": {
+        "headline": "The Smartphone Era",
+        "text": "The iPhone launches, putting the internet in everyone's pocket and changing communication forever."
+      },
+      "media": {
+        "url": "https://picsum.photos/seed/smartphone/600/400",
+        "caption": "The original iPhone"
+      },
+      "background": { "color": "#f0f0f0" }
+    }
+  ]
+}

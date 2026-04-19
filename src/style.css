@@ -1,13 +1,46 @@
-:root {
-  --portlife-bg: #f9f9f9;
-  --portlife-text: #333;
-  --portlife-accent: #007bff;
-  --portlife-card-bg: #ffffff;
-  --portlife-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+/* ===== DARK THEME (default) ===== */
+:root, .portlife-dark {
+  --portlife-bg: #0f1117;
+  --portlife-surface: #181a24;
+  --portlife-text: #e8e8ed;
+  --portlife-text-muted: #8b8d9a;
+  --portlife-accent: #6c63ff;
+  --portlife-accent-glow: rgba(108, 99, 255, 0.25);
+  --portlife-border: rgba(255, 255, 255, 0.06);
+  --portlife-card-bg: rgba(24, 26, 36, 0.85);
+  --portlife-marker-line: rgba(255, 255, 255, 0.08);
+  --portlife-marker-border: rgba(255, 255, 255, 0.15);
+  --portlife-marker-year: rgba(255, 255, 255, 0.45);
+  --portlife-marker-year-active: var(--portlife-accent);
+  --portlife-img-shadow: rgba(0, 0, 0, 0.4);
+  --portlife-viewport-btn-bg: rgba(0, 0, 0, 0.4);
+  --portlife-viewport-btn-hover: rgba(0, 0, 0, 0.65);
 }
 
+/* ===== LIGHT THEME ===== */
+.portlife-light {
+  --portlife-bg: #f5f5f7;
+  --portlife-surface: #ffffff;
+  --portlife-text: #1d1d1f;
+  --portlife-text-muted: #6e6e73;
+  --portlife-accent: #5856d6;
+  --portlife-accent-glow: rgba(88, 86, 214, 0.2);
+  --portlife-border: rgba(0, 0, 0, 0.06);
+  --portlife-card-bg: rgba(255, 255, 255, 0.9);
+  --portlife-marker-line: rgba(0, 0, 0, 0.08);
+  --portlife-marker-border: rgba(0, 0, 0, 0.15);
+  --portlife-marker-year: rgba(0, 0, 0, 0.35);
+  --portlife-marker-year-active: var(--portlife-accent);
+  --portlife-img-shadow: rgba(0, 0, 0, 0.12);
+  --portlife-viewport-btn-bg: rgba(255, 255, 255, 0.7);
+  --portlife-viewport-btn-hover: rgba(255, 255, 255, 0.9);
+}
+
+/* ===== BASE ===== */
 .portlife-container {
-  font-family: var(--portlife-font-family);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background: var(--portlife-bg);
   color: var(--portlife-text);
   width: 100%;
@@ -16,6 +49,7 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  -webkit-font-smoothing: antialiased;
 }
 
 .portlife-loading, .portlife-error {
@@ -23,41 +57,142 @@
   justify-content: center;
   align-items: center;
   height: 100%;
-  font-size: 1.2rem;
+  font-size: 1rem;
+  color: var(--portlife-text-muted);
+  letter-spacing: 0.5px;
 }
 
-.portlife-error {
-  color: #d9534f;
+.portlife-error { color: #ef4444; }
+
+/* ===== THEME TOGGLE ===== */
+.portlife-theme-toggle {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 50;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--portlife-border);
+  background: var(--portlife-surface);
+  cursor: pointer;
+  font-size: 0.9rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+  padding: 0;
 }
 
+.portlife-theme-toggle:hover {
+  border-color: var(--portlife-accent);
+  box-shadow: 0 0 12px var(--portlife-accent-glow);
+}
+
+.portlife-theme-toggle:focus-visible {
+  outline: 2px solid var(--portlife-accent);
+  outline-offset: 2px;
+}
+
+/* ===== TIMELINE ===== */
 .portlife-timeline {
   flex: 1;
   display: flex;
   flex-direction: column;
   height: 100%;
+  outline: none;
 }
 
+.portlife-timeline:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--portlife-accent);
+}
+
+/* ===== TITLE ===== */
 .portlife-title-slide {
-  padding: 20px;
+  padding: 18px 24px;
   text-align: center;
-  background: var(--portlife-card-bg);
-  border-bottom: 1px solid #eee;
+  background: var(--portlife-surface);
+  border-bottom: 1px solid var(--portlife-border);
   z-index: 10;
 }
 
-.portlife-viewport {
+.portlife-title-slide h1 {
+  margin: 0 0 4px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.portlife-title-slide p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--portlife-text-muted);
+}
+
+/* ===== VIEWPORT ===== */
+.portlife-viewport-wrapper {
   flex: 1;
-  overflow: hidden;
   position: relative;
+  overflow: hidden;
+}
+
+.portlife-viewport {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
 }
 
 .portlife-track {
   display: flex;
   height: 100%;
-  transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
-  width: 100%; 
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  width: 100%;
 }
 
+/* Viewport prev/next buttons */
+.portlife-vp-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--portlife-border);
+  background: var(--portlife-viewport-btn-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--portlife-text);
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+}
+
+.portlife-vp-btn.prev { left: 12px; }
+.portlife-vp-btn.next { right: 12px; }
+
+.portlife-vp-btn:hover:not(:disabled) {
+  background: var(--portlife-accent);
+  color: #fff;
+  border-color: var(--portlife-accent);
+  box-shadow: 0 0 20px var(--portlife-accent-glow);
+}
+
+.portlife-vp-btn:focus-visible {
+  outline: 2px solid var(--portlife-accent);
+  outline-offset: 2px;
+}
+
+.portlife-vp-btn:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ===== SLIDE ===== */
 .portlife-slide {
   min-width: 100%;
   height: 100%;
@@ -65,87 +200,112 @@
   justify-content: center;
   align-items: center;
   box-sizing: border-box;
-  padding: 40px;
+  padding: 32px 64px;
   background-size: cover;
   background-position: center;
 }
 
+/* ===== CONTENT CARD ===== */
 .portlife-content {
-  background: rgba(255, 255, 255, 0.95);
-  padding: 30px;
-  border-radius: 8px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  background: var(--portlife-card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 32px;
+  border-radius: 12px;
+  border: 1px solid var(--portlife-border);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
   display: flex;
-  gap: 30px;
-  max-width: 900px;
+  gap: 32px;
+  max-width: 880px;
   width: 100%;
   align-items: center;
 }
 
-.portlife-media {
-  flex: 1;
-  max-width: 50%;
-}
+.portlife-media { flex: 1; max-width: 50%; }
 
 .portlife-media img {
   max-width: 100%;
-  border-radius: 4px;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  border-radius: 8px;
+  display: block;
+  box-shadow: 0 4px 20px var(--portlife-img-shadow);
 }
 
-.portlife-text {
-  flex: 1;
+.portlife-media .caption {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.75rem;
+  color: var(--portlife-text-muted);
+  text-align: center;
 }
+
+.portlife-text { flex: 1; }
 
 .portlife-date {
-  font-size: 0.9rem;
-  color: #666;
-  margin-bottom: 10px;
+  font-size: 0.7rem;
+  color: var(--portlife-accent);
+  margin-bottom: 8px;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 2px;
+  font-weight: 600;
 }
 
 .portlife-text h2 {
-  margin: 0 0 15px 0;
-  font-size: 2rem;
+  margin: 0 0 12px;
+  font-size: 1.6rem;
   font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
 }
 
+.portlife-text p,
+.portlife-text div {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--portlife-text-muted);
+}
+
+/* ===== BOTTOM NAVIGATION ===== */
 .portlife-navigation {
-  height: 80px;
-  background: var(--portlife-card-bg);
-  border-top: 1px solid #eee;
+  height: 72px;
+  background: var(--portlife-surface);
+  border-top: 1px solid var(--portlife-border);
   display: flex;
   align-items: center;
   padding: 0 20px;
-  gap: 20px;
+  gap: 16px;
 }
 
 .nav-btn {
-  background: none;
-  border: 1px solid #ddd;
+  background: transparent;
+  border: 1px solid var(--portlife-border);
   border-radius: 50%;
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   cursor: pointer;
-  font-size: 1.2rem;
+  font-size: 1rem;
+  color: var(--portlife-text-muted);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s;
+  transition: all 0.25s ease;
+  flex-shrink: 0;
 }
 
 .nav-btn:hover:not(:disabled) {
   background: var(--portlife-accent);
-  color: white;
+  color: #fff;
   border-color: var(--portlife-accent);
+  box-shadow: 0 0 16px var(--portlife-accent-glow);
 }
 
-.nav-btn:disabled {
-  opacity: 0.3;
-  cursor: not-allowed;
+.nav-btn:focus-visible {
+  outline: 2px solid var(--portlife-accent);
+  outline-offset: 2px;
 }
 
+.nav-btn:disabled { opacity: 0.2; cursor: not-allowed; }
+
+/* ===== MARKERS ===== */
 .portlife-markers {
   flex: 1;
   display: flex;
@@ -160,8 +320,8 @@
   top: 50%;
   left: 0;
   right: 0;
-  height: 2px;
-  background: #eee;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--portlife-marker-line) 15%, var(--portlife-marker-line) 85%, transparent);
   z-index: 0;
 }
 
@@ -172,40 +332,64 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
+  background: none;
+  border: none;
+  padding: 4px;
+  font-family: inherit;
+  transition: transform 0.2s ease;
+}
+
+.marker:hover { transform: translateY(-1px); }
+
+.marker:focus-visible {
+  outline: 2px solid var(--portlife-accent);
+  outline-offset: 4px;
+  border-radius: 4px;
 }
 
 .marker-dot {
-  width: 12px;
-  height: 12px;
-  background: white;
-  border: 2px solid #ccc;
+  width: 10px;
+  height: 10px;
+  background: var(--portlife-surface);
+  border: 2px solid var(--portlife-marker-border);
   border-radius: 50%;
-  transition: all 0.2s;
+  transition: all 0.3s ease;
 }
 
 .marker.active .marker-dot {
   background: var(--portlife-accent);
   border-color: var(--portlife-accent);
-  transform: scale(1.2);
+  box-shadow: 0 0 12px var(--portlife-accent-glow);
+  transform: scale(1.4);
 }
 
-.marker:hover .marker-dot {
-  border-color: var(--portlife-accent);
-}
+.marker:hover .marker-dot { border-color: var(--portlife-accent); }
 
 .marker-year {
-  font-size: 0.75rem;
-  color: #999;
+  font-size: 0.65rem;
+  color: var(--portlife-marker-year);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  transition: color 0.2s;
 }
 
+.marker.active .marker-year {
+  color: var(--portlife-marker-year-active);
+  font-weight: 600;
+}
+
+/* ===== RESPONSIVE ===== */
 @media (max-width: 768px) {
   .portlife-content {
     flex-direction: column;
-    padding: 20px;
+    padding: 24px;
+    gap: 20px;
   }
-  
-  .portlife-media {
-    max-width: 100%;
-  }
+  .portlife-media { max-width: 100%; }
+  .portlife-text h2 { font-size: 1.3rem; }
+  .portlife-slide { padding: 16px 48px; }
+  .portlife-vp-btn { width: 32px; height: 32px; font-size: 0.85rem; }
+  .portlife-vp-btn.prev { left: 6px; }
+  .portlife-vp-btn.next { right: 6px; }
 }

@@ -115,3 +115,7 @@ dist
 
 # OSX
 .DS_Store
+
+#internal 
+RELEASE.md
+notes.md
